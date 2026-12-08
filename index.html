@@ -1,0 +1,534 @@
+ 
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Natal — Vaneide Paraizzo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --wine-dark: #38030a;
+            --wine-main: #660715;
+            --wine-rich: #800e1f;
+            --gold-light: #f6e6b4;
+            --gold-main: #d4af37;
+            --gold-dark: #9e7b18;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: radial-gradient(circle at 50% 20%, #780c1c 0%, #4d040f 55%, #2b0107 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #3a1c20;
+        }
+
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-signature { font-family: 'Alex Brush', cursive; }
+        .font-sans-clean { font-family: 'Montserrat', sans-serif; }
+
+        .gold-foil-text {
+            background: linear-gradient(135deg, #b8860b 0%, #e6c665 30%, #fff3c4 50%, #c99a1c 75%, #8f6505 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmerText 6s linear infinite;
+        }
+
+        .wine-gradient-text {
+            background: linear-gradient(135deg, #4a040e 0%, #8b1123 50%, #5c0612 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .luxury-card {
+            background: linear-gradient(180deg, #fffefb 0%, #fbf5eb 55%, #f7eee0 100%);
+            box-shadow: 
+                0 25px 60px rgba(15, 0, 3, 0.65),
+                0 0 35px rgba(212, 175, 55, 0.25),
+                inset 0 0 40px rgba(212, 175, 55, 0.08);
+            position: relative;
+        }
+
+        .gold-double-border {
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            position: relative;
+        }
+
+        .gold-double-border::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .btn-wine-gold {
+            background: linear-gradient(135deg, #590512 0%, #850d20 50%, #4d040e 100%);
+            border: 1px solid #d4af37;
+            color: #fdf6e2;
+            box-shadow: 0 8px 20px rgba(89, 5, 18, 0.28), inset 0 1px 0 rgba(255, 243, 196, 0.35);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-wine-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(89, 5, 18, 0.38), 0 0 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-outline-gold {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(184, 134, 11, 0.5);
+            color: #5c0815;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: linear-gradient(135deg, #fdf6e2 0%, #f7e9c3 100%);
+            border-color: #b8860b;
+            transform: translateY(-1.5px);
+        }
+
+        #glitter-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-scene-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1.15rem 1.15rem 0 0;
+            background: #3b0714;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .hero-scene-wrapper::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 22%;
+            background: linear-gradient(180deg, rgba(255, 254, 251, 0) 0%, rgba(254, 251, 245, 0.72) 65%, #fffefb 100%);
+            pointer-events: none;
+        }
+
+        .spotify-luxury-box {
+            background: linear-gradient(135deg, rgba(90, 14, 34, 0.05) 0%, rgba(212, 175, 55, 0.14) 50%, rgba(90, 14, 34, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 6px 18px rgba(59, 7, 20, 0.08);
+        }
+
+        @keyframes fadeUpLuxury {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-card-reveal {
+            animation: fadeUpLuxury 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center py-5 px-3 sm:py-10 sm:px-6 relative">
+
+    <!-- Partículas de Glitter Dourado Flutuante -->
+    <canvas id="glitter-canvas"></canvas>
+
+    <!-- Container Principal do Convite -->
+    <main class="relative z-10 w-full max-w-md mx-auto animate-card-reveal">
+        
+        <!-- Cartão de Papelaria Fina -->
+        <div class="luxury-card rounded-3xl p-3 sm:p-4">
+            <div class="gold-double-border rounded-2xl overflow-hidden text-center">
+
+                <!-- Moldura Superior da Foto da Boneca -->
+                <div class="hero-scene-wrapper">
+                    <img 
+                        id="hero-doll-img"
+                        src="https://i.postimg.cc/0r1kvVqm/IMG-5085.jpg" 
+                        alt="Mamãe Noel Vaneide Paraizzo acolhendo os convidados" 
+                        class="w-full h-auto block"
+                    >
+                </div>
+
+                <!-- Conteúdo Editorial do Convite -->
+                <div class="px-5 pb-7 pt-1 sm:px-8 sm:pb-9 relative z-10 -mt-2">
+
+                    <!-- Ornamento Dourado Fino -->
+                    <div class="flex justify-center mb-1.5 opacity-95">
+                        <svg width="130" height="24" viewBox="0 0 130 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M65 2L67 8L73 10L67 12L65 18L63 12L57 10L63 8L65 2Z" fill="url(#goldGradTop)"/>
+                            <path d="M40 10L41 13L44 14L41 15L40 18L39 15L36 14L39 13L40 10Z" fill="#d4af37"/>
+                            <path d="M90 10L91 13L94 14L91 15L90 18L89 15L86 14L89 13L90 10Z" fill="#d4af37"/>
+                            <line x1="12" y1="20" x2="50" y2="20" stroke="url(#goldLine)" stroke-width="0.8"/>
+                            <line x1="80" y1="20" x2="118" y2="20" stroke="url(#goldLine)" stroke-width="0.8"/>
+                            <circle cx="65" cy="20" r="2" fill="#b8860b"/>
+                            <defs>
+                                <linearGradient id="goldGradTop" x1="57" y1="2" x2="73" y2="18" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f3e5ab"/>
+                                    <stop offset="0.5" stop-color="#d4af37"/>
+                                    <stop offset="1" stop-color="#9e7b18"/>
+                                </linearGradient>
+                                <linearGradient id="goldLine" x1="12" y1="20" x2="118" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="transparent"/>
+                                    <stop offset="0.5" stop-color="#d4af37"/>
+                                    <stop offset="1" stop-color="transparent"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="font-script text-[44px] sm:text-[54px] wine-gradient-text leading-tight tracking-wide mb-1 drop-shadow-sm">
+                        Natal em Família
+                    </h1>
+                    <p class="font-sans-clean text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#9e7b18] font-medium mb-5">
+                        União &bull; Afeto &bull; Celebração
+                    </p>
+
+                    <!-- Mensagem Emocionante -->
+                    <div class="space-y-3 text-[16px] sm:text-[17px] leading-relaxed text-[#421c21] px-1">
+                        <p>
+                            Após um ano de tantos desafios e saudades, o maior presente que podemos celebrar é a <strong class="font-semibold text-[#6e0616]">vida</strong> e o privilégio de estarmos juntos.
+                        </p>
+                        <p>
+                            Mais do que nunca, <strong class="font-semibold text-[#6e0616]">faço questão da presença de cada um de vocês</strong> para fortalecermos nossos laços, brindarmos à união da nossa família e enchermos nossa noite de carinho e esperança.
+                        </p>
+                    </div>
+
+                    <!-- Divisor Fino -->
+                    <div class="my-5 flex items-center justify-center gap-3">
+                        <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#d4af37]"></span>
+                        <i class="fa-solid fa-sparkles text-[#b8860b] text-xs"></i>
+                        <span class="text-[#800e1f] text-sm">✦</span>
+                        <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-[#d4af37]"></span>
+                    </div>
+
+                    <!-- Data, Horário e Local -->
+                    <div class="bg-white/75 border border-[#d4af37]/35 rounded-2xl py-4 px-4 mb-4 shadow-sm">
+                        <div class="flex items-center justify-center divide-x divide-[#d4af37]/40 mb-3">
+                            <div class="pr-4 text-center">
+                                <span class="block font-sans-clean text-[10px] uppercase tracking-widest text-[#9e7b18]">Data</span>
+                                <span class="text-xl sm:text-2xl font-semibold text-[#660715]">24 de Dezembro</span>
+                            </div>
+                            <div class="pl-4 text-center">
+                                <span class="block font-sans-clean text-[10px] uppercase tracking-widest text-[#9e7b18]">Horário</span>
+                                <span class="text-xl sm:text-2xl font-semibold text-[#660715]">20h00</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-[#d4af37]/25 text-center">
+                            <span class="block font-sans-clean text-[10px] uppercase tracking-widest text-[#9e7b18] mb-0.5">
+                                <i class="fa-solid fa-location-dot text-[#800e1f] mr-1"></i>Local da Ceia
+                            </span>
+                            <p class="text-[15px] sm:text-[16px] text-[#421c21] font-medium leading-snug">
+                                Rua Augusto Rodrigues da Silva, nº 30<br>
+                                <span class="text-xs font-sans-clean text-[#7a5c5e]">CEP 53419-600</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Partilha de Sabores -->
+                    <div class="bg-gradient-to-r from-[#780c1c]/[0.04] via-[#d4af37]/[0.12] to-[#780c1c]/[0.04] border border-[#d4af37]/30 rounded-xl px-4 py-3 mb-5">
+                        <p class="font-sans-clean text-[10px] uppercase tracking-[0.2em] text-[#800e1f] font-medium mb-1">
+                            ✦ Partilha de Sabores ✦
+                        </p>
+                        <p class="text-[14.5px] sm:text-[15.5px] italic text-[#4a2227] leading-snug">
+                            “Para tornar nossa mesa ainda mais especial e acolhedora, cada família está convidada a trazer um prato de sua preferência. Tudo será muito bem-vindo — basta me avisar qual será a sua escolha para organizarmos com carinho.”
+                        </p>
+                    </div>
+
+                    <!-- Prazo de Confirmação -->
+                    <p class="font-sans-clean text-[11px] text-[#6e0616] tracking-wide mb-5">
+                        Por gentileza, confirme sua presença até <strong class="font-semibold underline decoration-[#d4af37] underline-offset-4">20/12</strong>
+                    </p>
+
+                    <!-- Botões Interativos Clicáveis -->
+                    <div class="space-y-2.5 mb-5">
+                        <!-- 1. Confirmar Presença -->
+                        <button onclick="abrirModalPresenca()" class="btn-wine-gold w-full py-3.5 px-5 rounded-full flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-lg text-[#f6e6b4]"></i>
+                            <span class="font-sans-clean text-xs sm:text-[13px] font-medium uppercase tracking-[0.14em]">
+                                Confirmar Presença
+                            </span>
+                        </button>
+
+                        <!-- Grade de 2 colunas -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <!-- 2. Como Chegar -->
+                            <a href="https://www.google.com/maps/search/?api=1&query=Rua+Augusto+Rodrigues+da+Silva+30+53419-600" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="btn-outline-gold py-3 px-3 rounded-full flex items-center justify-center gap-2 text-center">
+                                <i class="fa-solid fa-map-location-dot text-[#800e1f] text-sm"></i>
+                                <span class="font-sans-clean text-[11px] font-medium uppercase tracking-wider">
+                                    Como Chegar
+                                </span>
+                            </a>
+
+                            <!-- 3. Avisar Prato -->
+                            <button onclick="abrirModalPrato()" class="btn-outline-gold py-3 px-3 rounded-full flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-utensils text-[#b8860b] text-sm"></i>
+                                <span class="font-sans-clean text-[11px] font-medium uppercase tracking-wider">
+                                    Avisar Prato
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Player de Música Oficial do Spotify -->
+                    <div class="spotify-luxury-box rounded-2xl p-3 mb-6">
+                        <div class="flex flex-col items-center justify-center mb-2 text-center">
+                            <span class="font-script text-2xl sm:text-[26px] wine-gradient-text leading-none mb-0.5">
+                                Dê o play para sentir a magia deste convite ✨
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span class="font-sans-clean text-[10px] text-[#7a5c5e] tracking-wide">
+                                    <i class="fa-brands fa-spotify text-[#1DB954] mr-1"></i>Toque para ouvir a melodia
+                                </span>
+                                <span class="text-[#d4af37] text-[10px]">&bull;</span>
+                                <a href="https://open.spotify.com/track/1DpiYMKp0DsSq1KWjSHKPV?si=JPhZh0rVRU-0jAUjTiIvmw&utm_source=copy-link"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="font-sans-clean text-[10px] text-[#9e7b18] hover:text-[#6e0616] underline decoration-[#d4af37] underline-offset-2 transition">
+                                    Abrir no app
+                                </a>
+                            </div>
+                        </div>
+                        <iframe 
+                            style="border-radius: 12px;" 
+                            src="https://open.spotify.com/embed/track/1DpiYMKp0DsSq1KWjSHKPV?utm_source=generator&theme=0" 
+                            width="100%" 
+                            height="80" 
+                            frameborder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                            loading="lazy"
+                            title="Música do Convite de Natal no Spotify">
+                        </iframe>
+                    </div>
+
+                    <!-- Assinatura Caligráfica Dourada -->
+                    <div class="pt-2 border-t border-[#d4af37]/25">
+                        <p class="text-xs italic text-[#7a5c5e] mb-0.5">Com todo meu carinho,</p>
+                        <p class="font-signature text-3xl sm:text-4xl gold-foil-text select-none py-1">
+                            Vaneide Paraizzo
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL 1: Confirmar Presença no WhatsApp -->
+    <div id="modal-presenca" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="luxury-card rounded-3xl max-w-sm w-full p-6 text-center border border-[#d4af37] shadow-2xl relative">
+            <button onclick="fecharModais()" class="absolute top-4 right-4 text-[#800e1f] hover:opacity-70 w-8 h-8 flex items-center justify-center rounded-full">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="w-12 h-12 rounded-full bg-[#660715]/10 border border-[#d4af37] flex items-center justify-center mx-auto mb-3">
+                <i class="fa-brands fa-whatsapp text-2xl text-[#660715]"></i>
+            </div>
+
+            <h3 class="font-script text-4xl wine-gradient-text mb-1">Confirmar Presença</h3>
+            <p class="text-sm text-[#4a2227] mb-4">
+                Que alegria ter você conosco nessa noite especial! Informe seu nome para enviar sua confirmação diretamente para Vaneide:
+            </p>
+
+            <input type="text" id="input-nome-convidado" placeholder="Seu nome (e acompanhantes, se houver)" 
+                   class="w-full px-4 py-2.5 rounded-xl border border-[#d4af37]/60 bg-white/90 text-[#3a1c20] text-base focus:outline-none focus:border-[#800e1f] mb-4">
+
+            <button onclick="enviarWhatsAppPresenca()" class="btn-wine-gold w-full py-3 rounded-full font-sans-clean text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 cursor-pointer">
+                <span>Enviar no WhatsApp</span>
+                <i class="fa-solid fa-paper-plane text-xs text-[#f6e6b4]"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Avisar o Prato -->
+    <div id="modal-prato" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="luxury-card rounded-3xl max-w-sm w-full p-6 text-center border border-[#d4af37] shadow-2xl relative">
+            <button onclick="fecharModais()" class="absolute top-4 right-4 text-[#800e1f] hover:opacity-70 w-8 h-8 flex items-center justify-center rounded-full">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37] flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-utensils text-xl text-[#9e7b18]"></i>
+            </div>
+
+            <h3 class="font-script text-4xl wine-gradient-text mb-1">Partilha de Sabores</h3>
+            <p class="text-sm text-[#4a2227] mb-4 leading-relaxed">
+                Fique totalmente à vontade para escolher o prato de sua preferência — tudo o que você trouxer será muito bem-vindo! Avise aqui qual será sua escolha:
+            </p>
+
+            <input type="text" id="input-nome-prato" placeholder="Seu nome" 
+                   class="w-full px-4 py-2.5 rounded-xl border border-[#d4af37]/60 bg-white/90 text-[#3a1c20] text-base focus:outline-none focus:border-[#800e1f] mb-2.5">
+
+            <input type="text" id="input-prato-escolhido" placeholder="Qual prato você pretende levar?" 
+                   class="w-full px-4 py-2.5 rounded-xl border border-[#d4af37]/60 bg-white/90 text-[#3a1c20] text-base focus:outline-none focus:border-[#800e1f] mb-4">
+
+            <button onclick="enviarWhatsAppPrato()" class="btn-wine-gold w-full py-3 rounded-full font-sans-clean text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 cursor-pointer">
+                <span>Avisar Vaneide no WhatsApp</span>
+                <i class="fa-brands fa-whatsapp text-sm text-[#f6e6b4]"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Caixa de Mensagem Elegante -->
+    <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#4a040e] text-[#fdf6e2] border border-[#d4af37] px-5 py-2.5 rounded-full shadow-xl font-sans-clean text-xs tracking-wide">
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "5581995099958";
+
+        function abrirModalPresenca() {
+            const modal = document.getElementById('modal-presenca');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function abrirModalPrato() {
+            const modal = document.getElementById('modal-prato');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModais() {
+            ['modal-presenca', 'modal-prato'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+        }
+
+        function mostrarAviso(texto) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = texto;
+            toast.classList.remove('hidden');
+            setTimeout(() => { toast.classList.add('hidden'); }, 3200);
+        }
+
+        function enviarWhatsAppPresenca() {
+            const nome = document.getElementById('input-nome-convidado').value.trim();
+            const mensagem = nome
+                ? `Olá, Vaneide! ✨ Aqui é *${nome}*. Com muito carinho, confirmo minha presença na nossa Ceia de Natal no dia 24/12 às 20h! 🎄🥂`
+                : `Olá, Vaneide! ✨ Com muito carinho, confirmo minha presença na nossa Ceia de Natal no dia 24/12 às 20h! 🎄🥂`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`, '_blank');
+            fecharModais();
+        }
+
+        function enviarWhatsAppPrato() {
+            const nome = document.getElementById('input-nome-prato').value.trim();
+            const prato = document.getElementById('input-prato-escolhido').value.trim();
+
+            if (!prato) {
+                mostrarAviso("Por favor, escreva qual prato você pretende levar ✨");
+                return;
+            }
+
+            const saudacao = nome ? `Olá, Vaneide! ✨ Aqui é *${nome}*.` : `Olá, Vaneide! ✨`;
+            const mensagem = `${saudacao} Para a nossa Ceia de Natal do dia 24/12, vou levar: *${prato}*. Estou avisando para você organizar tudo com carinho! 🎄🍽️`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`, '_blank');
+            fecharModais();
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-presenca' || e.target.id === 'modal-prato') {
+                fecharModais();
+            }
+        });
+
+        // Glitter Dourado Flutuante
+        const canvas = document.getElementById('glitter-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class GoldSparkle {
+            constructor() { this.reset(true); }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -10;
+                this.size = Math.random() * 2.4 + 0.6;
+                this.speedY = Math.random() * 0.45 + 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.alpha = Math.random() * 0.75 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+                this.phase = Math.random() * Math.PI * 2;
+                this.isStar = Math.random() > 0.78;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.phase += this.twinkleSpeed;
+                if (this.y > canvas.height + 10) this.reset(false);
+            }
+            draw() {
+                const currentAlpha = this.alpha * (0.55 + 0.45 * Math.sin(this.phase));
+                ctx.save();
+                ctx.globalAlpha = currentAlpha;
+                ctx.fillStyle = '#f6e6b4';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#d4af37';
+
+                if (this.isStar) {
+                    const s = this.size * 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y - s);
+                    ctx.quadraticCurveTo(this.x, this.y, this.x + s, this.y);
+                    ctx.quadraticCurveTo(this.x, this.y, this.x, this.y + s);
+                    ctx.quadraticCurveTo(this.x, this.y, this.x - s, this.y);
+                    ctx.quadraticCurveTo(this.x, this.y, this.x, this.y - s);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) particles.push(new GoldSparkle());
+
+        function animateGlitter() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateGlitter);
+        }
+        animateGlitter();
+    </script>
+</body> 
+</html>
